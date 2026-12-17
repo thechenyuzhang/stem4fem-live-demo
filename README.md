@@ -1,70 +1,17 @@
-# Getting Started with Create React App
+# STEM for FEM · Live drawing workshop
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is the January 23, 2021 demonstration of a browser that tries to name a doodle. The exercise works best when viewers can see the prediction change as the drawing develops.
 
-## Available Scripts
+## Demonstration sequence
 
-In the project directory, you can run:
+1. Install the locked dependencies with Yarn Classic using `yarn install --frozen-lockfile`. In a compatible React Scripts 4 environment, start the page with `yarn start`.
+2. Draw a circle and release the pointer. Note the top guess and its score. Add a few rays, release again and compare.
+3. Press **Clear Canvas** immediately after a stroke. A delayed answer from the previous drawing should never reappear on the cleared canvas.
 
-### `yarn start`
+[React](src/App.js) supplies the workshop heading. The [p5 sketch](public/sketch.js) owns the canvas, model callback and clear button. [The HTML entry](public/index.html) loads external scripts. A visible heading alone does not establish that the classifier loaded.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Offline rehearsal
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+Run `node check-sketch.cjs` to check the interaction logic with simulated callbacks, including a result that arrives late. No model is loaded in this test. For the visual demonstration, check CDN and model access in advance. The displayed score describes this prediction only, and the model may choose a different category than the artist intended.
 
-### `yarn test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The [reference solution](https://github.com/thechenyuzhang/stem4fem-answer) walks through the sketch lifecycle.
