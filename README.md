@@ -1,6 +1,19 @@
-# STEM for FEM · Live drawing workshop
+# Can one more stroke change a prediction?
 
-This is the January 23, 2021 demonstration of a browser that tries to name a doodle. The exercise works best when viewers can see the prediction change as the drawing develops.
+**STEM for FEM · January 23, 2021** · [Drawing exercise](https://github.com/thechenyuzhang/ml5-exploration) · [Reference solution](https://github.com/thechenyuzhang/stem4fem-answer)
+
+Ask the room to predict what a classifier will call a circle. Release the pointer, wait for the first label, then ask which single mark would most change the answer.
+
+| Moment | Prompt for the class | What to capture |
+| --- | --- | --- |
+| Circle alone | What could this be? | Several plausible names |
+| Add rays | Which possibilities just disappeared? | The new top label and score |
+| Start over | What if we draw the rays first? | A second sequence of predictions |
+
+The order of the strokes is the teaching variable. Drawing the same object twice does not guarantee identical pixels, so treat any difference as a reason to inspect both images. A single changed label cannot tell us what feature the model used.
+
+<details>
+<summary>Run the original workshop and rehearse the interaction offline</summary>
 
 ## Demonstration sequence
 
@@ -15,3 +28,5 @@ This is the January 23, 2021 demonstration of a browser that tries to name a doo
 Run `node check-sketch.cjs` to check the interaction logic with simulated callbacks, including a result that arrives late. No model is loaded in this test. For the visual demonstration, check CDN and model access in advance. The displayed score describes this prediction only, and the model may choose a different category than the artist intended.
 
 The [reference solution](https://github.com/thechenyuzhang/stem4fem-answer) walks through the sketch lifecycle.
+
+</details>
